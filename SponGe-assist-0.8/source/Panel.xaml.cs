@@ -93,10 +93,18 @@ public partial class Panel:Window {
   }
   Idle();
  }
- public Panel(bool test=false){
+ internal readonly WindowPositions positions;
+ public Panel(bool test=false,string? testPositions=null){
   InitializeComponent();
+  positions=new WindowPositions(test?testPositions:Path.Combine(Alice.Root,"window-positions.json"));
   Left=SystemParameters.WorkArea.Right-Width-18;Top=SystemParameters.WorkArea.Top+28;
   Height=Math.Min(Height,SystemParameters.WorkArea.Height-45);
+  if(positions.Panel is SavedPlace saved)SourceInitialized+=(_,_)=>{
+   var area=DesktopArea.Find(this,saved.Device);
+   Height=Math.Min(457,area.Work.Height);
+   var point=area.Restore(saved,Width,Height);
+   Left=point.X;Top=point.Y;
+  };
   NoFocus(this);
   Closed+=(_,_)=>{speech?.Cancel();request?.Cancel();alice.Dispose();};
   Welcome();
@@ -123,13 +131,25 @@ public partial class Panel:Window {
  static IntPtr PreventActivation(IntPtr h,int msg,IntPtr wp,IntPtr lp,ref bool handled){
   if(msg==0x21){handled=true;return new IntPtr(3);}return IntPtr.Zero;
  }
- void MovePanel(object sender,MouseButtonEventArgs e){if(e.LeftButton==MouseButtonState.Pressed)DragMove();}
+ void MovePanel(object sender,MouseButtonEventArgs e){
+  if(e.LeftButton!=MouseButtonState.Pressed)return;
+  var start=new Point(Left,Top);
+  DragMove();
+  if(IsVisible&&start!=new Point(Left,Top))RememberPanelMove();
+ }
+ void RememberPanelMove(){
+  var area=DesktopArea.Find(this);
+  var point=area.Constrain(Left,Top,Width,Height);
+  Left=point.X;Top=point.Y;
+  positions.RememberPanel(area.Capture(this));
+ }
  void Quit(object s,RoutedEventArgs e)=>Application.Current.Shutdown();
  void Fold(object s,RoutedEventArgs e){
   compact=!compact;
   main.Visibility=footer.Visibility=compact?Visibility.Collapsed:Visibility.Visible;
-  Height=compact?67:Math.Min(457,SystemParameters.WorkArea.Height-45);
-  Top=Math.Clamp(Top,SystemParameters.WorkArea.Top,Math.Max(SystemParameters.WorkArea.Top,SystemParameters.WorkArea.Bottom-Height));
+  var area=DesktopArea.Find(this);
+  Height=compact?67:Math.Min(457,area.Work.Height);
+  Top=area.Constrain(Left,Top,Width,Height).Y;
   fold.Content=compact?"＋":"━";
  }
  static Brush ColorOf(string c)=>(Brush)new BrushConverter().ConvertFromString(c)!;
@@ -566,8 +586,9 @@ public partial class Panel:Window {
    Snapshot(v,"long-answer.png");
    v.bigger.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));v.UpdateLayout();
    p.ClearChat(p,new RoutedEventArgs());if(v.IsVisible||p.latest!=""||p.viewer!=null)throw new Exception("clear");
+   CheckWindowPositions();
    if(GetForegroundWindow()!=before)throw new Exception("foreground changed");
-   p.Close();File.WriteAllText("test.log","OK. Foreground unchanged: "+(GetForegroundWindow()==before));return 0;
+   p.Close();File.WriteAllText("test.log","OK. Saved positions, reopen, new chat, restart, long answers, missing monitor. Foreground unchanged: "+(GetForegroundWindow()==before));return 0;
   }catch(Exception ex){File.WriteAllText("test.log",ex.ToString());return 1;}
  }
 }

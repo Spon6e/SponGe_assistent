@@ -1,11 +1,9 @@
 using System;
-using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Interop;
 using System.Windows.Media;
 
 public partial class AnswerWindow : Window {
@@ -22,20 +20,24 @@ public partial class AnswerWindow : Window {
   reader.ScrollChanged+=(_,e)=>{if(e.ExtentHeightChange!=0||e.ViewportHeightChange!=0)VoiceHint(voiceOn);};
   Panel.NoFocus(this);
  }
- [StructLayout(LayoutKind.Sequential)]struct Bounds{public int left,top,right,bottom;}
- [StructLayout(LayoutKind.Sequential)]struct MonitorInfo{public int size;public Bounds monitor,area;public int flags;}
- [DllImport("user32")]static extern IntPtr MonitorFromWindow(IntPtr hwnd,int flags);
- [DllImport("user32")]static extern bool GetMonitorInfoW(IntPtr monitor,ref MonitorInfo info);
- static Rect WorkArea(Window window){
-  var src=(HwndSource)PresentationSource.FromVisual(window);
-  var info=new MonitorInfo{size=Marshal.SizeOf<MonitorInfo>()};
-  if(src==null||!GetMonitorInfoW(MonitorFromWindow(src.Handle,2),ref info))return SystemParameters.WorkArea;
-  var r=info.area;
-  return Rect.Transform(new Rect(r.left,r.top,r.right-r.left,r.bottom-r.top),src.CompositionTarget.TransformFromDevice);
- }
  void MoveWindow(object s,MouseButtonEventArgs e){
   if(e.LeftButton!=MouseButtonState.Pressed)return;
-  DragMove();positioned=true;work=WorkArea(this);Fit();
+  var start=new Point(Left,Top);
+  DragMove();
+  if(IsVisible&&start!=new Point(Left,Top))RememberMove();
+ }
+ internal void RememberMove(){
+  var area=DesktopArea.Find(this);
+  Place(area,area.Capture(this));
+  Fit();
+  panel.positions.RememberAnswer(area.Capture(this));
+ }
+ const double MinimumHeight=200;
+ void Place(DesktopArea area,SavedPlace place){
+  positioned=true;work=area.Work;
+  Width=Math.Min(work.Width,Math.Clamp(place.Width,320,760));
+  var point=area.Restore(place,Width,MinimumHeight);
+  Left=point.X;Top=point.Y;
  }
  void Dismiss(object s,RoutedEventArgs e)=>dismiss();
  bool voiceOn;
@@ -54,8 +56,10 @@ public partial class AnswerWindow : Window {
  internal void Present(string text,bool listening,bool demo){
   titleText.Text=demo?"Пример ответа":"Ответ Алисы";
   answer=text;VoiceHint(listening);
-  if(!IsVisible){
-   work=WorkArea(panel);
+  if(!IsVisible&&panel.positions.Answer is SavedPlace saved){
+   Place(DesktopArea.Find(panel,saved.Device),saved);
+  }else if(!IsVisible){
+   work=DesktopArea.Find(panel).Work;
    double leftSpace=panel.Left-work.Left-30,rightSpace=work.Right-panel.Left-panel.Width-30;
    double side=Math.Max(leftSpace,rightSpace);
    Width=Math.Min(760,side>=530?side:work.Width-32);
@@ -70,15 +74,21 @@ public partial class AnswerWindow : Window {
   // Measure wrapped paragraphs and code before showing the window. Only
   // answers longer than the available work area need a scroll bar.
   content.Measure(new Size(Width-20,double.PositiveInfinity));
+  double needed=Math.Max(MinimumHeight,Math.Ceiling(content.DesiredSize.Height)+118);
+  // Keep the user's corner fixed even as code and paragraphs stream in.
+  if(positioned){
+   Height=Math.Min(needed,Math.Max(1,work.Bottom-Top));
+   return;
+  }
   double limit=work.Height-32;
-  if(!positioned&&work.Width<Width+panel.Width+30){
+  if(work.Width<Width+panel.Width+30){
    double above=panel.Top-work.Top-30,below=work.Bottom-panel.Top-panel.Height-30;
    if(Math.Max(above,below)>340){
     limit=Math.Max(above,below);
     Top=below>=above?panel.Top+panel.Height+14:work.Top+16;
    }
   }
-  Height=Math.Min(limit,Math.Max(200,Math.Ceiling(content.DesiredSize.Height)+118));
+  Height=Math.Min(limit,needed);
   Left=Math.Clamp(Left,work.Left+14,Math.Max(work.Left+14,work.Right-Width-14));
   Top=Math.Clamp(Top,work.Top+14,Math.Max(work.Top+14,work.Bottom-Height-14));
  }
