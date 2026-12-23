@@ -1,0 +1,67 @@
+const assert=require("node:assert/strict"),fs=require("fs");
+const action=eval(fs.readFileSync(__dirname+"/alice.js","utf8"));
+global.location={origin:"https://alice.yandex.ru",pathname:"/",href:"https://alice.yandex.ru/"};
+let state="",clicks=0,verified=true,warning="";
+const visible={isConnected:true,getClientRects:()=>[{}]};
+const field={...visible,value:"",focus(){document.activeElement=this},select(){this.selectionStart=0;this.selectionEnd=this.value.length}};
+const messages=[];
+let fields=[{...field,getClientRects:()=>[]},field],overlay=false;
+const text=nodeValue=>({nodeType:3,nodeValue});
+const user=t=>({matches:()=>true,textContent:t,querySelector:()=>({textContent:t})});
+const send={...visible,getAttribute:k=>k==="aria-label"?state:null,contains:n=>n===send,getBoundingClientRect:()=>({left:15,top:2,width:25,height:4}),click(){clicks++;messages.push(user(field.value));field.value="";state="Алиса, стоп"}};
+const check={getBoundingClientRect:()=>verified?{width:0,height:0}:{width:300,height:180}};
+global.document={querySelector:s=>s.includes("textarea")?field:s.includes("oknyx")?send:s.includes("captcha")?check:s.includes("alert")?{innerText:warning}:null,querySelectorAll:s=>s.includes('textarea')?fields:s.includes('oknyx')?[send]:messages,elementFromPoint:()=>overlay?null:send};
+location.href="about:blank";assert.equal(action("ready"),"wait");
+location.href="https://alice.yandex.ru/";
+field.disabled=true;assert.equal(action("ready"),"wait");
+field.disabled=false;assert.equal(action("ready"),"empty");
+location.pathname="/chat/test/";assert.equal(action("ready"),"wait");
+location.pathname="/";
+const prefix="Отвечай кратко на русском. Для перевода дай только перевод, по умолчанию на английский. Вопрос: ";
+const prompt=prefix+"как сравнить два вектора в C++";
+let all=fields;
+fields=[];assert.equal(action("prepare",prompt),"missing");fields=all;
+field.readOnly=true;assert.equal(action("prepare",prompt),"disabled");field.readOnly=false;
+field.value="Чужой черновик";assert.equal(action("prepare",prompt),"draft");assert.equal(field.value,"Чужой черновик");
+field.value=prefix+"старый вопрос";
+assert.equal(action("prepare",prompt),"insert");
+assert.equal(field.selectionEnd,field.value.length);assert.equal(field.selectionStart,0);
+field.value=prompt;
+assert.equal(action("prepare",prompt),"button");
+assert.equal(action("refresh",prompt),"insert");
+state="Отправить";
+assert.equal(action("prepare",prompt),"ready");
+overlay=true;assert.equal(action("send",prompt),"blocked");overlay=false;
+assert.equal(action("send",prompt),"go:0:27.5:4");
+assert.equal(clicks,0);send.click(); // only the native browser performs this action
+assert.equal(action("send",prompt),"disabled");
+assert.equal(clicks,1);
+assert.equal(action("ready"),"wait");
+assert.equal(action("read",prompt),"#working");
+const block={nodeType:1,matches:s=>s==="pre,.CodeBlock",querySelector:s=>s.includes("HeaderTitle")?{textContent:"cpp"}:{textContent:"if (a < b) {}"}};
+const md={nodeType:1,matches:()=>false,contains:()=>false,childNodes:[text("Сравнение"),block]};
+let done=false;
+function answer(nodes=[],named=null){
+ return {matches:()=>false,querySelectorAll:s=>s.startsWith(".MarkdownText")?nodes:[],querySelector:s=>s.includes("completion-marker")?done:s.includes("Отправлено")?named:null};
+}
+messages.push(answer([md]));
+const formatted="Сравнение\n~~~cpp\nif (a < b) {}\n~~~";
+assert.equal(action("read",prompt),"+"+formatted);
+state="Алиса, начни слушать";
+assert.equal(action("read",prompt),"="+formatted);
+done=true;
+messages.push(answer()); // empty item after a completed answer
+assert.equal(action("read",prompt),"!"+formatted);
+assert.equal(action("read","Другой"),"#unmatched");
+assert.equal(action("ready"),"existing");
+assert.equal(action("read",prompt,1),"#pending"); // no duplicate from earlier turn
+messages.push(user("как сравнить два\u00a0вектора в C++"));
+assert.equal(action("read",prompt,1),"#received");
+const named={getAttribute:()=>"Отправлено пользователем Нейро: Сравнение\n\x60\x60\x60cpp\nif (a < b) {}\n\x60\x60\x60"};
+messages.push(answer([],named));
+assert.equal(action("read",prompt,1),"!"+formatted);
+warning="Что-то пошло не так";assert.equal(action("read",prompt,1),"failed");
+warning="Лимит запросов";assert.equal(action("read",prompt,1),"limit");
+warning="";verified=false;assert.equal(action("read",prompt,1),"verification");
+location.origin="https://example.com";assert.equal(action("prepare","Вопрос"),"login");
+console.log("Alice adapter tests passed. New turn, duplicate, streaming, code, trailing progress item, accessible text, errors.");

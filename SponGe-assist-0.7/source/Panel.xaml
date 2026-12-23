@@ -1,0 +1,54 @@
+<Window x:Class="Panel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SponGe assist" Width="408" Height="457" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowActivated="False" Topmost="True" ResizeMode="NoResize" FontFamily="Segoe UI" Foreground="#F6F5FF" UseLayoutRounding="True">
+ <Window.Resources>
+ <Style TargetType="Button">
+ <Setter Property="Focusable" Value="False"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#E2E2EF"/><Setter Property="Background" Value="#282939"/><Setter Property="Padding" Value="11,7"/><Setter Property="FontSize" Value="13"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+ <Border x:Name="box" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+ <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Opacity" Value=".72"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value=".5"/></Trigger></ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+ </Window.Resources>
+ <Border CornerRadius="20" BorderThickness="1" BorderBrush="#525164" Padding="17,13">
+ <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".45,1"><GradientStop Color="#26243C"/><GradientStop Color="#171823" Offset=".55"/><GradientStop Color="#14151E" Offset="1"/></LinearGradientBrush></Border.Background>
+ <Grid>
+ <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <DockPanel Background="Transparent" MouseLeftButtonDown="MovePanel">
+ <Button DockPanel.Dock="Right" Content="✕" Click="Quit" ToolTip="Закрыть" Background="Transparent"/>
+ <Button DockPanel.Dock="Right" x:Name="fold" Content="━" Click="Fold" ToolTip="Свернуть или раскрыть" Background="Transparent"/>
+ <Border CornerRadius="11" Width="36" Height="36" Background="#B5A4FF">
+ <Path Stroke="#201C36" StrokeThickness="3.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 0 8 L 0 13 M 5 4 L 5 17 M 10 0 L 10 21 M 15 6 L 15 15 M 20 8 L 20 13"/></Border>
+ <TextBlock Margin="11,0,0,0" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold">SponGe <Run Foreground="#B6A7FF" FontWeight="Normal">assist</Run></TextBlock>
+ <TextBlock x:Name="badge" Foreground="#7FE0CC" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0">●  Пауза</TextBlock>
+ </DockPanel>
+ <Grid Grid.Row="1" x:Name="main" Margin="0,13,0,9">
+ <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+ <Border Background="#28283B" Padding="11,8" CornerRadius="10" Margin="0,0,0,9">
+ <TextBlock x:Name="status" Foreground="#CEC5FF" FontSize="13" MaxHeight="54" TextTrimming="CharacterEllipsis" Text="Микрофон выключен"/></Border>
+ <ScrollViewer Grid.Row="1" x:Name="scroll" VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel x:Name="body" Margin="2,2,7,0"/></ScrollViewer>
+ </Grid>
+ <StackPanel Grid.Row="2" x:Name="footer">
+ <Grid Margin="0,0,0,10">
+ <Grid.ColumnDefinitions><ColumnDefinition Width="1.7*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+ <Button Name="device" Click="NextDevice" HorizontalContentAlignment="Left" Padding="7,5" ToolTip="Нажми для выбора следующего микрофона">
+ <TextBlock Name="deviceName" Text="Микрофон · Авто" FontSize="12" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" MaxWidth="166"/>
+ </Button>
+ <Border Grid.Column="1" Height="6" Background="#36394C" CornerRadius="3" Margin="9,0" Name="track" ToolTip="Уровень звука">
+ <Border Name="meter" CornerRadius="3" HorizontalAlignment="Left" Width="0" Background="#7FE0CC"/>
+ </Border>
+ <Button Grid.Column="2" Name="listen" Click="ArmNow" FontSize="12" Padding="10,5" IsEnabled="False" ToolTip="Задать вопрос без слова «Спонж»" Content="Слушай"/>
+ </Grid>
+ <DockPanel Margin="1,0,0,10">
+ <Button DockPanel.Dock="Right" x:Name="link" Content="Связать" Click="Connect" Padding="9,4" FontSize="12" ToolTip="Подключиться к Алисе в фоне до первого вопроса"/>
+ <Button DockPanel.Dock="Right" x:Name="teach" Content="Настроить слово" Click="Teach" Padding="8,4" FontSize="12" Margin="0,0,5,0" ToolTip="Настроить произношение слова «Спонж»"/>
+ <Button DockPanel.Dock="Right" x:Name="login" Content="Войти" Click="Login" Padding="8,4" FontSize="12" Margin="0,0,5,0" ToolTip="Открыть Яндекс Браузер вручную для входа в Алису. Начнётся новый чат."/>
+ <TextBlock Foreground="#9C9DB5" VerticalAlignment="Center" FontSize="12" x:Name="connection" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="Подключение…"/>
+ </DockPanel>
+ <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width=".72*"/></Grid.ColumnDefinitions>
+ <Button Background="#B9ACFF" Foreground="#18132C" x:Name="mic" FontWeight="SemiBold" Content="Вкл. голос" Click="ToggleVoice" ToolTip="При первом запуске скачает Vosk и русскую модель"/>
+ <Button Grid.Column="1" Margin="7,0" Click="ClearChat" Content="＋ Новая задача"/>
+ <Button Grid.Column="2" Content="Ввод" Click="Type" ToolTip="Написать вопрос вручную"/>
+ </Grid></StackPanel>
+ </Grid></Border>
+</Window>
