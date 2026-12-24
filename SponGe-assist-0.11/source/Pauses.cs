@@ -7,6 +7,10 @@ using System.Windows;
 static partial class Voice {
  public static Func<short[],double> CreateTestStream(string path,Action<string,bool> got,Func<bool> active,Func<bool> extra,Action<int> silence,out IDisposable disposable){
   Load(path);vosk_set_log_level(-1);
+  if(Environment.GetEnvironmentVariable("SPONGE_TEST_EN") is string en){
+   PrepareEnglish(en,Console.WriteLine,default).GetAwaiter().GetResult();
+   if(englishModel==IntPtr.Zero)throw new Exception("No test model");
+  }
   var stream=new StreamDecoder(got,active,()=>false,extra,silence);
   disposable=stream;
   return stream.Feed;

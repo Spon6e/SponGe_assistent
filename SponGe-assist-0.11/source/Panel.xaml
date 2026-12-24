@@ -17,6 +17,7 @@
  <DockPanel Background="Transparent" MouseLeftButtonDown="MovePanel">
  <Button DockPanel.Dock="Right" Content="✕" Click="Quit" ToolTip="Закрыть" Background="Transparent"/>
  <Button DockPanel.Dock="Right" x:Name="fold" Content="━" Click="Fold" ToolTip="Свернуть или раскрыть" Background="Transparent"/>
+ <Button DockPanel.Dock="Right" x:Name="terms" Content="Словарь" Click="EditTerms" FontSize="11" Foreground="#C5BCFF" Padding="7,4" Margin="3,0,2,0" VerticalAlignment="Center" ToolTip="Словарь произношения для названий из кода"/>
  <Border CornerRadius="11" Width="36" Height="36" Background="#B5A4FF">
  <Path Stroke="#201C36" StrokeThickness="3.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 0 8 L 0 13 M 5 4 L 5 17 M 10 0 L 10 21 M 15 6 L 15 15 M 20 8 L 20 13"/></Border>
  <TextBlock Margin="11,0,0,0" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold">SponGe <Run Foreground="#B6A7FF" FontWeight="Normal">assist</Run></TextBlock>
@@ -46,7 +47,7 @@
  <TextBlock Foreground="#9C9DB5" VerticalAlignment="Center" FontSize="12" x:Name="connection" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Text="Подключение…"/>
  </DockPanel>
  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width=".72*"/></Grid.ColumnDefinitions>
- <Button Background="#B9ACFF" Foreground="#18132C" x:Name="mic" FontWeight="SemiBold" Content="Вкл. голос" Click="ToggleVoice" ToolTip="При первом запуске скачает Vosk и русскую модель"/>
+ <Button Background="#B9ACFF" Foreground="#18132C" x:Name="mic" FontWeight="SemiBold" Content="Вкл. голос" Click="ToggleVoice" ToolTip="Распознавание на ПК. При первом запуске загрузит недостающие модели Vosk."/>
  <Button Grid.Column="1" Margin="7,0" Click="ClearChat" Content="＋ Новая задача"/>
  <Button Grid.Column="2" Content="Ввод" Click="Type" ToolTip="Написать вопрос вручную"/>
  </Grid></StackPanel>

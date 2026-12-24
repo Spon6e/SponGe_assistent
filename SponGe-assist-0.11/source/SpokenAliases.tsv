@@ -1,0 +1,955 @@
+std::unordered_map	анордеред мэп|анордерд мап|ан ордеред мэп|ан ордерд мап|анордер мэп|анордерэд мэп|анордеред мап|анордерд мэп|ан ордера мэп|анар ордера тьма|она ртр мам|ан ордер мап|ан ордер мэп|анордерд меп|стд анордеред мэп|эс ти ди анордеред мэп
+std::unordered_set	анордеред сет|ан ордерд сэт|анордерд сет|ан ордеред сет|анордеред сэт|ан ордер сет|ан ордер сэт|стд анордеред сет
+std::lower_bound	лоуэр баунд|лоулер паунд|лоуэр паунд|лоуэр боунд|лоэр баунд
+std::upper_bound	аппер баунд|апер баунд|аппер боунд
+std::priority_queue	приорити кью|прайорити кью|приорити кю|очередь с приоритетом|прайорити кю
+push_back	пуш бэк|пуш бек|пуш бак|пушбэк|пушбек
+pop_back	поп бэк|поп бек|попбэк|попбек
+std::shared_ptr	шерд поинтер|шэрд поинтер|шерд пойнтер|шэрд пойнтер|шерд пи ти ар|шэрд пи ти эр|шаред птр|шаред поинтер|шерд птр
+std::unique_ptr	юник поинтер|юник пойнтер|юник пи ти ар|юник пи ти эр|юник птр
+std::weak_ptr	вик поинтер|уик поинтер|уик пойнтер|вик пойнтер|вик пи ти ар|уик птр
+std::move	эс ти ди мув|стд мув|мув
+std::sort	эс ти ди сорт|стд сорт|эс тэ дэ сорт
+std::map	эс ти ди мэп|стд мап|стд мэп|мап|мэп|меп
+std::vector	эс ти ди вектор|стд вектор|эс тэ дэ вектор|вэктор|эс тэдэ вектор
+C++	си плюс плюс|си плас плас
+C++11	си плюс плюс одиннадцать
+C++14	си плюс плюс четырнадцать
+C++17	си плюс плюс семнадцать
+C++20	си плюс плюс двадцать
+C++23	си плюс плюс двадцать три
+using namespace std	юзинг неймспейс эс ти ди|юзинг неймспейс стд|юзинг нейм спейс эс ти ди
+#include	инклуд|инклюд
+#define	дефайн|дифайн
+#pragma once	прагма уанс|прагма ванс
+int main	инт мейн|инт мэйн
+return 0	ретёрн ноль|ретурн ноль
+const auto	конст ауто
+static const	статик конст
+static constexpr	статик констэкспр
+std::ranges	эс ти ди рейнджес|стд рейнджес
+std::views	эс ти ди вьюс|стд вьюс
+std::chrono	стд хроно
+std::filesystem	стд файл систем
+<iostream>	заголовок ай о стрим|заголовок айоустрим
+<algorithm>	заголовок алгоритм
+<vector>	заголовок вектор
+<string>	заголовок стринг
+<map>	заголовок мэп
+<unordered_map>	заголовок анордеред мэп
+<unordered_set>	заголовок анордеред сет
+std::array	эррей|эррэй|стд эррей
+std::deque	декью|двусторонняя очередь|дэк
+std::forward_list	форвард лист
+std::list	эс ти ди лист|стд лист
+std::set	эс ти ди сет|стд сет|стд сэт
+std::multimap	мультимап|мульти мэп|мульти мап|мультимэп
+std::multiset	мультисет|мульти сэт|мульти сет
+std::unordered_multimap	ан ордеред мульти мэп|анордеред мультимап|анордерд мультимэп
+std::unordered_multiset	ан ордеред мульти сет|анордеред мультисет|анордерд мультисет
+std::queue	стд кью|эс ти ди кью
+std::stack	эс ти ди стек|стд стек|стд стэк
+std::span	эс ти ди спан|стд спан
+std::bitset	битсет|бит сет|бит сэт
+std::string	эс ти ди стринг|стд стринг|стринг
+std::string_view	стринг вью|стринг вьюха|стринг вьюв
+std::wstring	дабл ю стринг|вайд стринг
+std::pair	стд пэр|эс ти ди пэр
+std::tuple	тапл|тьюпл|тюпл
+std::make_tuple	мейк тапл|мэйк тюпл|мейк тюпл
+std::make_pair	мейк пэир|мейк пэр|мэйк пэр
+std::optional	опшинал|опшнл|опционал|опшенал
+std::variant	эс ти ди вариант|стд вариант
+std::any	эс ти ди эни|стд эни
+std::expected	экспектед|экспэктэд
+std::nullopt	налл опт|нулл опт|налопт
+std::in_place	ин плейс
+std::initializer_list	инишиалайзер лист|инициалайзер лист
+std::make_unique	мейк юник|мэйк юник
+std::make_shared	мейк шэрд|мейк шерд|мэйк шэрд|мэйк шерд|мейк шаред
+std::enable_shared_from_this	энейбл шерд фром зис|энейбл шэрд фром дис
+std::dynamic_pointer_cast	дайнамик поинтер каст|динамик поинтер каст
+std::static_pointer_cast	статик поинтер каст
+std::forward	эс ти ди форвард|стд форвард
+std::exchange	стд эксчейндж|эксчейндж
+std::move_if_noexcept	мув иф ноу эксепт
+std::swap	стд свап|свап|своп
+std::tie	эс ти ди тай
+std::get	эс ти ди гет|стд гет
+std::visit	стд визит
+std::get_if	гет иф
+std::holds_alternative	холдс альтернатив
+std::addressof	адрес оф
+std::allocator	аллокатор|алокатор
+std::pmr::memory_resource	пи эм ар мемори ресурс
+std::function	стд фанкшн|эс ти ди фанкшн|стд функцион
+std::bind	эс ти ди байнд|стд байнд
+std::hash	эс ти ди хэш|стд хеш
+std::ref	эс ти ди реф|стд реф
+std::invoke	инвоук|инвок
+std::greater	грейтер
+std::less	стд лесс|стд лес
+std::equal_to	иквал ту
+push_front	пуш фронт|пушфронт
+pop_front	поп фронт|попфронт
+emplace_back	эмплейс бэк|эмплейс бек|имплейс бэк|имплейс бек|эмплейсбэк|имплейсбэк
+emplace_front	эмплейс фронт|имплейс фронт
+emplace	эмплейс|имплейс
+try_emplace	трай эмплейс|трай имплейс
+insert_or_assign	инсерт ор ассайн|инсерт ор асайн|инсёрт ор эсайн
+shrink_to_fit	шринк ту фит|шринк то фит
+max_size	макс сайз|макс сайс
+empty	эмпти
+size	сайз
+resize	ресайз|ризайз|ри сайз
+reserve	резёрв|ризерв
+capacity	капасити|капэсити|кэпэсити
+insert	инсёрт
+erase	ирейз|эрейз|ирэйз
+clear	клир
+contains	контейнс|контэйнс
+use_count	юз каунт|юс каунт
+expired	экспайред
+reset	ресет|рисет
+load_factor	лоад фактор|лоуд фактор
+max_load_factor	макс лоуд фактор
+rehash	рехеш|рихэш
+has_value	хэз вэлью|хас вэлью
+value_or	вэлью ор
+c_str	си стр|си эс ти ар
+substr	сабстр|саб стр|сабстринг
+starts_with	стартс виз|стартс вит
+ends_with	эндс виз|эндс вит
+find_first_not_of	файнд фёрст нот оф
+rfind	ар файнд
+std::to_string	ту стринг|то стринг|тустринг
+std::stoi	эс ту ай
+std::stoll	эс ту лонг лонг
+std::from_chars	фром чарс
+std::to_chars	ту чарс
+std::stable_sort	стейбл сорт|стейблсорт
+std::partial_sort	паршиал сорт|паршал сорт
+std::binary_search	байнари сёрч|бинарный поиск|бинари серч
+std::equal_range	иквал рейндж|иквел рейндж
+std::find	файнд|эс ти ди файнд
+std::find_if	файнд иф
+std::find_if_not	файнд иф нот
+std::find_first_of	файнд фёрст оф
+std::count	каунт
+std::count_if	каунт иф
+std::unique	стд юник|эс ти ди юник
+std::unique_copy	юник копи
+std::for_each	фор ич|форич|фор итч
+std::any_of	эни оф|эни ов
+std::all_of	ол оф|олл оф
+std::none_of	нан оф|нон оф
+std::remove	ремув|римув
+std::remove_if	ремув иф|римув иф
+std::replace	реплейс|риплейс
+std::replace_if	реплейс иф|риплейс иф
+std::max_element	макс элемент|макс элимент
+std::min_element	мин элемент|мин элимент
+std::minmax_element	мин макс элемент
+std::nth_element	энс элемент|энный элемент
+std::next_permutation	некст пермутейшн
+std::prev_permutation	прев пермутейшн
+std::partition	партишн
+std::partition_point	партишн поинт
+std::make_heap	мейк хип
+std::push_heap	пуш хип
+std::pop_heap	поп хип
+std::sort_heap	сорт хип
+std::set_union	сет юнион|сэт юнион
+std::set_difference	сет дифференс|сет диференс
+std::set_intersection	сет интерсекшн
+std::copy_if	копи иф
+std::copy_backward	копи бэквард
+std::transform	стд трансформ|эс ти ди трансформ
+std::transform_reduce	трансформ редьюс
+std::reduce	стд редьюс
+std::accumulate	аккумулейт|акьюмулейт|аккумьюлейт
+std::inner_product	иннер продакт
+std::partial_sum	паршал сам|паршиал сам
+std::gcd	джи си ди
+std::lcm	эл си эм
+std::iota	стд йота
+std::reverse	стд реверс|эс ти ди реверс
+std::rotate	ротейт
+std::merge	мёрдж
+std::mismatch	мисматч|мисмэтч
+std::clamp	клэмп|кламп
+std::begin	стд бегин|стд бигин
+std::end	стд энд
+std::distance	стд дистанс
+std::advance	стд эдванс
+std::back_inserter	бэк инсертер
+std::front_inserter	фронт инсертер
+iterator	итератор
+std::reverse_iterator	реверс итератор|обратный итератор
+const_iterator	конст итератор
+std::move_iterator	мув итератор
+std::random_access_iterator	рандом аксесс итератор
+std::ranges::sort	рейнджес сорт|рейнджис сорт|рейнджз сорт
+std::ranges::find	рейнджес файнд
+std::ranges::to	рейнджес ту
+std::views::filter	вьюс фильтр|вьюс фильтер|вьюз фильтр
+std::views::transform	вьюс трансформ|вьюз трансформ
+std::views::take	вьюс тейк|вьюз тейк
+std::views::drop	вьюс дроп
+std::views::reverse	вьюс реверс
+std::views::iota	вьюс йота
+std::views::zip	вьюс зип
+std::views::join	вьюс джоин
+static_cast	статик каст|статик кэст
+dynamic_cast	динамик каст|дайнамик каст|динамик кэст
+const_cast	конст каст|констант каст
+reinterpret_cast	реинтерпрет каст|ре интерпрет каст
+nullptr	налл поинтер|нулл поинтер|налл пойнтер|нулл пойнтер|налл птр|нуль птр|нулптр|нал поинтер|нуль поинтер
+static_assert	статик ассерт|статик асерт|статик эссерт
+consteval	конст эвал|констэвал
+constinit	конст инит
+constexpr	констэкспр|конст экспр|конст экспиар|конст экспрешн|конст экспи эр
+const	конст
+enum	энум|инум
+explicit	эксплисит|эксплицит
+decltype	деклтайп|декл тайп
+sizeof	сайз оф|сайзоф|сайз ов
+alignof	элайн оф|элайн ов
+alignas	элайн эс
+typeid	тайп ай ди|тайп айди
+typename	тайп нейм|тайпнейм
+typedef	тайп деф|тайпдеф
+template	темплейт|тэмплейт|темплэйт
+concept	концепт
+requires	реквайрс|риквайрз|реквайрз
+volatile	волатайл|волатиль
+override	оверрайд|оверайд
+noexcept	ноу эксепт|ноуэксепт|но эксепт|ноу эксэпт
+inline	инлайн|ин лайн
+namespace	неймспейс|нейм спейс
+using	юзинг
+virtual	виртуал|вёрчуал
+protected	протектед|протэктед
+private	прайвет|приват
+public	паблик
+struct	стракт|структ
+union	юнион
+friend	френд
+mutable	мьютабл
+auto	ауто
+void	войд|воид
+bool	бул|булевский тип
+int	инт
+unsigned	ансайнд|ан сайнд
+unsigned int	ансайнд инт
+long long	лонг лонг
+double	дабл
+float	флоат|флоут
+char	чар
+wchar_t	дабл ю чар ти
+std::size_t	сайз ти|сайз тэ|сайз т
+std::int32_t	инт тридцать два ти
+std::int64_t	инт шестьдесят четыре ти
+std::uint64_t	ю инт шестьдесят четыре ти
+std::numeric_limits	ньюмерик лимитс
+std::byte	стд байт
+std::bit_cast	бит каст
+std::is_same	из сейм
+std::is_same_v	из сейм ви
+std::enable_if	энейбл иф|инейбл иф
+std::enable_if_t	энейбл иф ти
+std::decay	стд дикей
+std::remove_reference	ремув референс
+std::void_t	войд ти
+std::is_integral	из интеграл
+std::integral_constant	интеграл констант
+std::same_as	сейм эз
+std::derived_from	дерайвд фром
+std::convertible_to	конвертибл ту
+std::source_location	сорс локейшн|сорс локейшен
+std::cout	си аут|си оут|сиаут|стд си аут|эс ти ди си аут
+std::cin	си ин|сиин|стд си ин|эс ти ди си ин
+std::cerr	си эрр|си эр|стд си эр
+std::endl	эндл|энд эл|стд эндл
+std::getline	гетлайн|гет лайн
+std::istream	ай стрим|айстрим
+std::ostream	оу стрим|о стрим
+std::ofstream	о эф стрим|офстрим|оу эф стрим
+std::ifstream	ай эф стрим|ифстрим
+std::fstream	эф стрим|фстрим
+std::stringstream	стринг стрим|стрингстрим
+std::istringstream	ай стринг стрим
+std::ostringstream	оу стринг стрим|о стринг стрим
+std::setprecision	сет пресижн|сет прецизион
+std::fixed	стд фиксед
+std::setw	сет дабл ю
+std::format	стд формат|эс ти ди формат
+std::print	стд принт
+std::println	принт эл эн|стд принт эл эн
+std::filesystem::path	файл систем пас|файлсистем пэс
+std::exception	эксепшн|эксэпшн
+std::runtime_error	рантайм эррор|рантайм еррор
+std::invalid_argument	инвалид аргумент|инвэлэд аргумент
+std::out_of_range	аут оф рейндж
+std::bad_alloc	бэд аллок|бед аллок
+std::logic_error	лоджик эррор
+std::error_code	эррор код
+std::thread	стд тред|эс ти ди тред|тред
+std::jthread	джей тред|джейтред
+std::mutex	мьютекс|мютекс|мьютэкс|стд мьютекс
+std::recursive_mutex	рекурсивный мьютекс|рекурсив мьютекс
+std::shared_mutex	шэрд мьютекс|шерд мьютекс
+std::lock_guard	лок гард|лок гуард|локгард
+std::unique_lock	юник лок|юниклок
+std::scoped_lock	скоупд лок|скоуп лок
+std::shared_lock	шэрд лок|шерд лок
+std::condition_variable	кондишн вэриабл|кондишн вариабл|условная переменная
+std::atomic	стд атомик|атомик
+std::atomic_flag	атомик флаг|атомик флэг
+std::memory_order_relaxed	мемори ордер релаксед
+std::memory_order_acquire	мемори ордер эквайр
+std::memory_order_release	мемори ордер релиз
+std::call_once	кол уанс|колл уанс
+std::async	стд асинк|эс ти ди асинк|эй синк|эс ти ди эйсинк
+std::future	фьючер|фьюче|фьюча|стд фьючер
+std::promise	промис|стд промис
+std::packaged_task	пэкеджд таск
+std::this_thread::sleep_for	слип фор|зис тред слип фор
+std::this_thread::get_id	зис тред гет ай ди
+std::chrono::steady_clock	стеди клок
+std::chrono::system_clock	систем клок
+std::chrono::high_resolution_clock	хай резолюшн клок
+std::chrono::duration_cast	дюрейшн каст
+co_return	ко ретёрн
+co_yield	ко йилд
+co_await	ко эвейт|ко авейт
+std::coroutine_handle	корутина хендл
+std::generator	стд генератор
+std::sqrt	эс кью эр ти|сквер рут
+std::pow	стд пау
+std::abs	стд абс
+std::floor	стд флор
+std::ceil	стд сил
+std::round	стд раунд
+std::min	стд мин
+std::max	стд макс
+std::numbers::pi	намберс пи
+std::random_device	рандом девайс
+std::uniform_int_distribution	юниформ инт дистрибьюшн
+std::regex	регекс|реджекс
+std::regex_match	регекс матч
+std::regex_search	регекс серч
+std::regex_replace	регекс реплейс
+std::memcpy	мем копи|мем си пи уай
+std::memset	мем сет|мемсет
+std::strlen	стр лен|стрлен
+std::strcpy	стр копи
+std::strcmp	стр компэр
+smart pointer	смарт пойнтер|смарт поинтер
+RAII	эр эй ай ай|эр а и и|рай и
+SFINAE	сфинае|эс эф ай эн эй и
+STL	эс ти эл|эс тэ эл
+CMake	си мейк|симейк|си мэйк
+GCC	джи си си
+GDB	джи ди би
+Clang	клэнг|кланг
+LLVM	эл эл ви эм
+MSVC	эм эс ви си
+singleton	синглтон|сингл тон
+factory method	фабричный метод|фэктори метод
+abstract factory	абстрактная фабрика
+observer	обсервер
+builder	билдер
+deadlock	дедлок|дэдлок
+race condition	рейс кондишн|рэйс кондишн
+data race	гонка данных|дата рейс
+thread pool	пул потоков|тред пул|трэд пул
+lambda expression	лямбда выражение|лямбда функция|лямбда экспрешн
+lvalue	эл вэлью|л вэлью
+rvalue	ар вэлью|эр вэлью
+move semantics	семантика перемещения
+perfect forwarding	идеальная передача|перфект форвардинг
+copy constructor	конструктор копирования|копи констрактор
+move constructor	конструктор перемещения|мув констрактор
+virtual destructor	виртуальный деструктор|виртуал дестрактор
+pure virtual function	чисто виртуальная функция|пьюр виртуал фанкшн
+undefined behavior	неопределенное поведение|андэфайнд бихейвиор
+remove_prefix	ремув префикс|римув префикс
+remove_suffix	ремув суффикс|римув суффикс
+resize_and_overwrite	ресайз энд оверрайт|ризайз энд оверрайт
+std::as_bytes	эз байтс|эс байтс
+std::as_writable_bytes	эз райтабл байтс
+std::to_array	ту эррей|ту аррей
+std::out_ptr	аут пойнтер|аут поинтер|аут пи ти ар
+std::inout_ptr	ин аут пойнтер|ин аут поинтер|ин аут пи ти ар
+std::make_unique_for_overwrite	мейк юник фор оверрайт
+std::make_shared_for_overwrite	мейк шерд фор оверрайт
+std::atomic_ref	атомик реф
+std::memory_order	мемори ордер
+std::condition_variable_any	кондишн вэриабл эни
+std::this_thread::yield	зис тред йилд
+std::this_thread::sleep_until	слип антил
+std::counting_semaphore	каунтинг семафор
+std::binary_semaphore	байнари семафор
+std::latch	стд лэтч
+std::barrier	стд барьер
+std::stop_source	стоп сорс
+std::stop_token	стоп токен
+std::stop_callback	стоп колбэк
+std::shared_future	шерд фьючер
+std::future_status	фьючер статус
+std::launch::async	лонч асинк
+std::launch::deferred	лонч диферд
+std::future_status::ready	фьючер статус рэди
+std::future_status::timeout	фьючер статус таймаут
+std::endian	стд эндиан
+std::endian::little	эндиан литл
+std::endian::big	эндиан биг
+std::endian::native	эндиан нейтив
+std::chrono::duration	хроно дюрейшн
+std::chrono::seconds	хроно секондс
+std::chrono::milliseconds	хроно миллисекондс
+std::chrono::microseconds	хроно микросекондс
+std::chrono::minutes	хроно минутс
+std::chrono::hours	хроно ауэрс
+std::chrono::time_point	тайм поинт
+std::chrono::time_point_cast	тайм поинт каст
+std::chrono::year_month_day	йир манс дэй
+std::chrono::time_zone	тайм зоун
+std::chrono::current_zone	карент зоун
+std::chrono::zoned_time	зоунд тайм
+std::filesystem::directory_iterator	директори итератор
+std::filesystem::recursive_directory_iterator	рекурсив директори итератор
+std::filesystem::current_path	карент пас
+std::filesystem::file_size	файл сайз
+std::filesystem::file_type	файл тайп
+std::filesystem::create_directory	криэйт директори
+std::filesystem::create_directories	криэйт директорис
+std::filesystem::copy_file	копи файл
+std::filesystem::copy_options	копи опшнс
+std::filesystem::exists	файл систем экзистс
+std::filesystem::is_directory	из директори
+std::filesystem::is_regular_file	из регуляр файл
+std::filesystem::remove_all	файл систем ремув ол
+std::stacktrace	стек трейс|стэк трейс
+std::error_condition	эррор кондишн
+std::system_error	систем эррор
+std::exception_ptr	эксепшн пойнтер
+std::current_exception	карент эксепшн
+std::rethrow_exception	ритроу эксепшн
+std::terminate	стд терминейт
+std::set_terminate	сет терминейт
+std::strong_ordering	стронг ордеринг
+std::weak_ordering	уик ордеринг
+std::partial_ordering	паршал ордеринг
+std::compare_three_way	компэр сри вей
+std::flat_map	флэт мэп|флэт мап
+std::flat_set	флэт сет
+std::mdspan	эм ди спан
+std::dynamic_extent	динамик экстент
+std::allocator_traits	аллокатор трейтс
+std::from_range	фром рейндж
+std::bad_optional_access	бэд опшинал аксесс
+std::bad_variant_access	бэд вариант аксесс
+std::monostate	моностейт
+std::make_optional	мейк опшинал
+std::make_any	мейк эни
+std::any_cast	эни каст
+std::apply	стд эплай
+std::tuple_cat	тапл кэт
+std::tuple_size	тапл сайз
+std::tuple_element	тапл элемент
+std::forward_as_tuple	форвард эз тапл
+std::piecewise_construct	писвайз констракт
+std::move_only_function	мув онли фанкшн
+std::bind_front	байнд фронт
+std::bind_back	байнд бэк
+std::reference_wrapper	референс рэппер
+std::mem_fn	мем эф эн
+std::declval	деклвэл|декл вал
+std::as_const	эз конст
+std::to_underlying	ту андерлаинг
+std::integer_sequence	интеджер сиквенс
+std::index_sequence	индекс сиквенс
+std::make_index_sequence	мейк индекс сиквенс
+std::type_identity	тайп айдентити
+std::size	стд сайз
+std::empty	стд эмпти
+std::data	стд дата
+std::ssize	эс сайз
+std::next	стд некст
+std::prev	стд прев
+std::rbegin	ар бигин
+std::rend	ар энд
+std::cbegin	си бигин
+std::cend	си энд
+std::iterator_traits	итератор трейтс
+std::make_reverse_iterator	мейк реверс итератор
+std::make_move_iterator	мейк мув итератор
+std::insert_iterator	инсерт итератор
+std::istream_iterator	ай стрим итератор
+std::ostream_iterator	о стрим итератор
+std::back_insert_iterator	бэк инсерт итератор
+std::contiguous_iterator	контигуос итератор
+std::forward_iterator	форвард итератор
+std::input_iterator	инпут итератор
+std::output_iterator	аутпут итератор
+std::bidirectional_iterator	байдирекшнл итератор
+std::copy	стд копи
+std::copy_n	копи эн
+std::fill_n	фил эн
+std::generate_n	дженерейт эн
+std::is_sorted	из сортед
+std::is_heap	из хип
+std::is_permutation	из пермутейшн
+std::for_each_n	фор ич эн
+std::rotate_copy	ротейт копи
+std::reverse_copy	реверс копи
+std::remove_copy	ремув копи
+std::remove_copy_if	ремув копи иф
+std::replace_copy	реплейс копи
+std::replace_copy_if	реплейс копи иф
+std::move_backward	мув бэквард
+std::swap_ranges	свап рейнджес
+std::inplace_merge	инплейс мердж
+std::partial_sort_copy	паршал сорт копи
+std::stable_partition	стейбл партишн
+std::set_symmetric_difference	сет симметрик дифференс
+std::adjacent_find	эджейсент файнд
+std::find_end	файнд энд
+std::search_n	серч эн
+std::exclusive_scan	эксклюзив скан
+std::inclusive_scan	инклюзив скан
+std::adjacent_difference	эджейсент дифференс
+std::midpoint	мидпоинт
+std::erase_if	ирейз иф|эрейз иф
+std::erase	стд ирейз
+std::ranges::range	рейнджес рейндж
+std::ranges::view	рейнджес вью
+std::ranges::subrange	рейнджес сабрейндж
+std::ranges::begin	рейнджес бигин
+std::ranges::end	рейнджес энд
+std::ranges::copy	рейнджес копи
+std::ranges::for_each	рейнджес фор ич
+std::ranges::distance	рейнджес дистанс
+std::ranges::transform	рейнджес трансформ
+std::ranges::reverse	рейнджес реверс
+std::ranges::contains	рейнджес контейнс
+std::ranges::find_if	рейнджес файнд иф
+std::ranges::lower_bound	рейнджес лоуэр баунд
+std::ranges::upper_bound	рейнджес аппер баунд
+std::ranges::binary_search	рейнджес байнари серч
+std::views::all	вьюс ол
+std::views::keys	вьюс киз
+std::views::values	вьюс вэльюс
+std::views::split	вьюс сплит
+std::views::chunk	вьюс чанк
+std::views::slide	вьюс слайд
+std::views::enumerate	вьюс энумерейт
+std::views::take_while	вьюс тейк уайл
+std::views::drop_while	вьюс дроп уайл
+std::regex_iterator	регекс итератор
+std::smatch	эс матч
+std::regex_error	регекс эррор
+std::format_to	формат ту
+std::format_string	формат стринг
+std::formatter	стд форматтер
+std::osyncstream	о синк стрим
+std::streambuf	стрим баф
+std::noskipws	ноу скип дабл ю эс
+std::boolalpha	бул альфа
+std::setfill	сет фил
+std::left	стд лефт
+std::right	стд райт
+std::flush	стд флаш
+std::printf	принт эф|принтф
+std::scanf	скан эф|сканф
+std::fopen	эф оупен
+std::fclose	эф клоуз
+std::fread	эф рид
+std::fwrite	эф райт
+std::malloc	маллок|мэллок
+std::calloc	каллок
+std::realloc	реаллок
+std::free	стд фри
+std::memmove	мем мув
+std::memcmp	мем компэр
+std::strcat	стр кэт
+std::toupper	ту аппер
+std::tolower	ту лоуэр
+std::isdigit	из диджит
+std::isalpha	из альфа
+std::isspace	из спейс
+std::isnan	из нэн
+std::hypot	стд хайпот
+std::fmod	эф мод
+std::popcount	поп каунт
+std::bit_width	бит видс
+std::bit_floor	бит флор
+std::bit_ceil	бит сил
+std::byteswap	байт свап
+std::mt19937	эм ти девятнадцать девятьсот тридцать семь
+std::uniform_real_distribution	юниформ риал дистрибьюшн
+std::normal_distribution	нормал дистрибьюшн
+std::is_pointer	из поинтер
+std::is_const	из конст
+std::is_base_of	из бейс оф
+std::is_convertible	из конвертибл
+std::is_constructible	из констрактибл
+std::is_trivially_copyable	из тривиали копиабл
+std::is_nothrow_move_constructible	из ноу троу мув констрактибл
+std::remove_const	ремув конст
+std::remove_cvref	ремув си ви реф
+std::remove_reference_t	ремув референс ти
+std::decay_t	дикей ти
+std::conditional_t	кондишнл ти
+std::common_type	коммон тайп
+std::invoke_result	инвоук резалт
+std::integral	стд интеграл
+std::floating_point	флоатинг поинт
+std::invocable	инвокабл
+std::predicate	стд предикат
+std::regular	стд регуляр
+std::copyable	стд копиабл
+std::movable	стд мувабл
+and_then	энд зен
+or_else	ор элс
+error_or	эррор ор
+transform_error	трансформ эррор
+notify_one	нотифай уан
+notify_all	нотифай ол
+wait_for	вейт фор
+wait_until	вейт антил
+std::try_lock	трай лок
+owns_lock	оунс лок
+get_future	гет фьючер
+set_value	сет вэлью
+get_id	гет айди
+joinable	джойнабл
+request_stop	реквест стоп
+stop_requested	стоп реквестед
+get_stop_token	гет стоп токен
+fetch_add	фетч эдд
+fetch_sub	фетч саб
+compare_exchange_weak	компэр эксчейндж уик
+compare_exchange_strong	компэр эксчейндж стронг
+is_lock_free	из лок фри
+test_and_set	тест энд сет
+shared_from_this	шерд фром зис
+weak_from_this	уик фром зис
+get_deleter	гет дилитер
+owner_before	оунер бифор
+hash_function	хэш фанкшн
+bucket_count	бакет каунт
+bucket_size	бакет сайз
+key_type	ки тайп
+mapped_type	мэпд тайп
+value_type	вэлью тайп
+size_type	сайз тайп
+difference_type	дифференс тайп
+emplace_hint	эмплейс хинт
+insert_after	инсерт афтер
+erase_after	ирейз афтер
+push_range	пуш рейндж
+insert_range	инсерт рейндж
+append_range	аппенд рейндж
+find_first_of	стринг файнд ферст оф
+find_last_of	файнд ласт оф
+find_last_not_of	файнд ласт нот оф
+seekg	сик джи
+seekp	сик пи
+tellg	телл джи
+tellp	телл пи
+is_open	из оупен
+sync_with_stdio	синк виз стдио
+rdbuf	ар ди баф
+static	статик
+enum class	энум класс|инум класс
+thread_local	тред локал
+extern	экстерн
+operator	оперейтор
+return	ритёрн
+catch	кэтч
+switch	свитч
+default	дефолт
+break	брейк
+continue	континью
+if constexpr	иф констэкспр|иф конст экспр
+decltype(auto)	деклтайп ауто
+const char*	конст чар поинтер
+unsigned long long	ансайнд лонг лонг
+unsigned long	ансайнд лонг
+unsigned char	ансайнд чар
+std::uint32_t	ю инт тридцать два ти
+std::uint8_t	ю инт восемь ти
+std::int8_t	инт восемь ти
+std::int16_t	инт шестнадцать ти
+std::uint16_t	ю инт шестнадцать ти
+std::ptrdiff_t	пойнтер дифф ти
+std::nullptr_t	налл поинтер ти
+operator<=>	спейсшип оператор
+operator==	оператор двойное равно
+operator[]	оператор квадратные скобки
+operator()	оператор круглые скобки
+operator++	оператор плюс плюс
+operator--	оператор минус минус
+operator->	оператор стрелочка
+operator+	оператор плюс
+operator-	оператор минус
+operator new	оператор нью
+operator delete	оператор делит
+CRTP	си ар ти пи
+CTAD	си ти эй ди
+RVO	ар ви о|эр вэ о
+NRVO	эн ар ви о|эн эр вэ о
+RTTI	ар ти ти ай
+ODR	оу ди ар
+ADL	эй ди эл
+ABI	эй би ай
+API	эй пи ай
+OOP	оу оу пи
+POD	пи оу ди
+PIMPL	пимпл
+ASCII	аски
+UTF-8	ю ти эф восемь
+BFS	би эф эс
+DFS	ди эф эс
+AVL	эй ви эл
+LIFO	лайфо|лифо
+FIFO	фифо|файфо
+SOLID	принципы солид
+TDD	ти ди ди
+SDK	эс ди кей
+IDE	ай ди и
+Makefile	мейк файл|мейкфайл
+Ninja	сборщик ниндзя
+CTest	си тест
+vcpkg	ви си пэ кей джи|ви си пи кей джи
+Boost	библиотека буст
+Qt	кью ти|ку тэ|кью тэ
+QWidget	кью виджет|ку виджет
+QObject	кью объект|ку объект|кью обджект
+Q_OBJECT	макрос кью объект|макрос ку объект
+Q_PROPERTY	макрос кью проперти
+Q_INVOKABLE	кью инвокабл
+Q_SIGNAL	кью сигнал
+Q_SLOT	кью слот
+Q_ASSERT	кью ассерт
+QFile	кью файл|ку файл
+QFileInfo	кью файл инфо
+QDir	кью дир
+QIODevice	кью ай о девайс
+QByteArray	кью байт эррей|ку байт аррей
+QChar	кью чар
+QString	кью стринг|ку стринг|кьюстринг
+QStringList	кью стринг лист|ку стринг лист
+QStringView	кью стринг вью
+QVariant	кью вариант|ку вариант
+QVector	кью вектор|ку вектор
+QList	кью лист|ку лист
+QMap	кью мэп|кью мап|ку мап
+QHash	кью хэш|ку хэш
+QSet	кью сет|ку сет
+QStack	кью стек
+QQueue	кью кью
+QPair	кью пэр
+QApplication	кью аппликейшн|кью эпликейшн|ку аппликейшн
+QCoreApplication	кью кор аппликейшн
+QGuiApplication	кью гуи аппликейшн
+QMainWindow	кью мейн виндоу|ку мейн виндоу|кью мэйн виндоу
+QWindow	кью виндоу
+QDialog	кью диалог|ку диалог
+QMessageBox	кью месседж бокс|ку месседж бокс
+QFileDialog	кью файл диалог
+QPushButton	кью пуш баттон|кью пуш батон|ку пуш батон
+QToolButton	кью тул баттон
+QRadioButton	кью радио баттон
+QCheckBox	кью чекбокс|кью чек бокс
+QComboBox	кью комбо бокс|кью комбобокс
+QSpinBox	кью спин бокс
+QSlider	кью слайдер
+QProgressBar	кью прогресс бар
+QLineEdit	кью лайн эдит|ку лайн эдит
+QTextEdit	кью текст эдит
+QPlainTextEdit	кью плейн текст эдит
+QLabel	кью лейбл|ку лейбл
+QLayout	кью лейаут
+QVBoxLayout	кью ви бокс лейаут
+QHBoxLayout	кью эйч бокс лейаут
+QGridLayout	кью грид лейаут
+QFormLayout	кью форм лейаут
+QTableWidget	кью тейбл виджет
+QTableView	кью тейбл вью
+QListView	кью лист вью
+QListWidget	кью лист виджет
+QTreeView	кью три вью
+QTreeWidget	кью три виджет
+QTabWidget	кью таб виджет
+QStackedWidget	кью стекд виджет
+QAbstractItemModel	кью абстракт айтем модел
+QAbstractTableModel	кью абстракт тейбл модел
+QModelIndex	кью модел индекс
+QAction	кью экшн
+QMenu	кью меню
+QToolBar	кью тулбар
+QStatusBar	кью статус бар
+QTimer	кью таймер|ку таймер
+QElapsedTimer	кью элапсд таймер
+QDateTime	кью дейт тайм
+QTime	кью тайм
+QDate	кью дейт
+QThread	кью тред|ку тред
+QThreadPool	кью тред пул
+QRunnable	кью раннабл
+QFuture	кью фьючер
+QMutex	кью мьютекс
+QMutexLocker	кью мьютекс локер
+QPointer	кью поинтер
+QSharedPointer	кью шерд поинтер
+QWeakPointer	кью уик поинтер
+QScopedPointer	кью скоупд поинтер
+QSocketNotifier	кью сокет нотифаер
+QTcpSocket	кью ти си пи сокет
+QTcpServer	кью ти си пи сервер
+QUdpSocket	кью ю ди пи сокет
+QUrl	кью ю ар эл
+QNetworkAccessManager	кью нетворк аксесс менеджер
+QNetworkRequest	кью нетворк реквест
+QNetworkReply	кью нетворк реплай
+QJsonDocument	кью джейсон документ
+QJsonArray	кью джейсон эррей
+QJsonObject	кью джейсон объект
+QJsonValue	кью джейсон вэлью
+QSqlDatabase	кью эс кью эл дейтабейс
+QSqlQuery	кью эс кью эл квери
+QSettings	кью сеттингс
+QRegularExpression	кью регуляр экспрешн
+QTextStream	кью текст стрим
+QDataStream	кью дата стрим
+QEvent	кью ивент
+QEventLoop	кью ивент луп
+QMouseEvent	кью маус ивент
+QKeyEvent	кью кей ивент
+QPainter	кью пейнтер
+QImage	кью имидж
+QPixmap	кью пиксмап
+QIcon	кью айкон
+QColor	кью колор
+QFont	кью фонт
+QPoint	кью поинт
+QRect	кью рект
+QSize	кью сайз
+qDebug	функция кью дебаг
+qobject_cast	кью объект каст
+connect	кью ти коннект
+disconnect	кью ти дисконнект
+deleteLater	делит лейтер
+setText	сет текст
+setLayout	сет лейаут
+setStyleSheet	сет стайл шит
+addWidget	эдд виджет
+setWindowTitle	сет виндоу тайтл
+setCentralWidget	сет сентрал виджет
+add_executable	эдд экзекьютабл|адд экзекьютабл
+add_library	эдд лайбрари|адд лайбрари
+add_test	эдд тест
+add_dependencies	эдд депенденсис
+find_package	файнд пэкэдж|файнд пакет
+target_link_libraries	таргет линк лайбрарис
+target_include_directories	таргет инклуд директорис
+add_subdirectory	эдд сабдиректори
+cmake_minimum_required	си мейк минимум реквайрд
+CMAKE_CXX_STANDARD	си мейк си икс икс стандарт
+CMAKE_BUILD_TYPE	си мейк билд тайп
+TEST_F	тест эф
+EXPECT_EQ	экспект и кью|экспект иквал
+ASSERT_EQ	ассерт и кью|ассерт иквал
+MOCK_METHOD	мок метод
+EXPECT_CALL	экспект кол
+RUN_ALL_TESTS	ран ол тестс
+ON_CALL	он кол
+binary tree	байнари три
+binary search tree	байнари серч три
+linked list	линкед лист
+hash table	хэш тейбл
+hash map	хэш мэп
+hash set	хэш сет
+two pointers	ту поинтерс
+sliding window	слайдинг виндоу
+merge sort	мердж сорт
+quick sort	квик сорт
+insertion sort	инсершн сорт
+bubble sort	бабл сорт
+min heap	мин хип
+max heap	макс хип
+binary heap	байнари хип
+interpolation search	интерполейшн серч
+linear search	линиар серч
+time complexity	тайм комплексити
+space complexity	спейс комплексити
+memory leak	мемори лик
+stack overflow	стек оверфлоу
+buffer overflow	бафер оверфлоу
+integer overflow	интеджер оверфлоу
+null pointer dereference	налл поинтер дереференс
+raw pointer	роу поинтер
+dangling pointer	дэнглинг поинтер
+lvalue reference	эл вэлью референс
+rvalue reference	ар вэлью референс
+forwarding reference	форвардинг референс
+universal reference	юниверсал референс
+type deduction	тайп дедакшн
+type erasure	тайп ирейжер
+type traits	тайп трейтс
+copy elision	копи элижн
+rule of five	рул оф файв
+rule of three	рул оф сри
+rule of zero	рул оф зиро
+copy and swap	копи энд свап
+abstract class	абстракт класс
+base class	бейс класс
+derived class	дерайвд класс
+virtual function	виртуал фанкшн
+default constructor	дефолт констрактор
+move assignment	мув эсайнмент
+function pointer	фанкшн поинтер
+function template	фанкшн темплейт
+class template	класс темплейт
+template specialization	темплейт спешализация
+parameter pack	параметр пак
+fold expression	фолд экспрешн
+structured binding	стракчеред байндинг
+range based for	рейндж бейст фор
+generic lambda	дженерик лямбда
+visitor pattern	визитор паттерн
+strategy pattern	стратеджи паттерн
+template method	темплейт метод
+dependency injection	депенденси инжекшн
+design pattern	дизайн паттерн
+adapter	адаптер паттерн
+command pattern	комманд паттерн
+event loop	ивент луп
+event handler	ивент хендлер
+state machine	стейт машин
+mutex lock	мьютекс лок
+thread safety	тред сейфти
+lock free	лок фри
+compare and swap	компэр энд свап
+memory fence	мемори фенс
+memory ordering	мемори ордеринг
+memory model	мемори модел
+cache line	кэш лайн
+cache miss	кэш мисс
+unit test	юнит тест
+integration test	интегрейшн тест
+test case	тест кейс
+test suite	тест сьют
+test fixture	тест фикстура
+code coverage	код кавередж
+segmentation fault	сегментейшн фолт
+undefined reference	андэфайнд референс
+breakpoint	брейкпоинт
+debug build	дебаг билд
+release build	релиз билд
+address sanitizer	адрес санитайзер
+thread sanitizer	тред санитайзер

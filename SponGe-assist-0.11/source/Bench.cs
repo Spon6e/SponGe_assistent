@@ -5,7 +5,6 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 static partial class Voice {
- [DllImport("libvosk")] static extern int vosk_model_find_word(IntPtr model,[MarshalAs(UnmanagedType.LPUTF8Str)]string word);
  static string Decode(IntPtr rec,bool end) {
    var raw=Marshal.PtrToStringUTF8(end?vosk_recognizer_result(rec):vosk_recognizer_partial_result(rec));
    return JsonSerializer.Deserialize<JsonElement>(raw!).GetProperty(end?"text":"partial").GetString()!;

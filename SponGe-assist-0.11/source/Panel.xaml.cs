@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,6 +21,7 @@ public partial class Panel:Window {
   if(args.Length==1&&args[0]=="--integration")return Alice.TestConnection().GetAwaiter().GetResult();
 #endif
 #if BENCH
+  if(args.Length==4&&args[0]=="--mixed")return Voice.CheckMixed(args[1],args[2],args[3]);
   if(args.Length==1&&args[0]=="--browser-test")return Alice.Probe().GetAwaiter().GetResult();
   if(args.Length==3&&args[0]=="--pauses")return CheckPauses(args[1],args[2]);
   if(args.Length==3&&args[0]=="--bench")return Voice.Bench(args[1],args[2]);
@@ -111,6 +113,8 @@ public partial class Panel:Window {
   try{if(File.Exists(deviceFile))selected=Math.Max(0,inputs.FindIndex(d=>d.name==File.ReadAllText(deviceFile)));}catch{}
   RefreshDevice(); teach.IsEnabled=false;
   if(test)return;
+  try{if(File.Exists(termsFile))cmd.Terms=new PersonalTerms(File.ReadAllText(termsFile));}
+  catch(Exception e)when(e is IOException or UnauthorizedAccessException or FormatException){terms.ToolTip="Не удалось прочитать личные замены. Встроенный словарь доступен.";}
   try{if(File.Exists(aliasFile))cmd.Alias=File.ReadAllText(aliasFile).Trim();}catch{}
   connection.Text="Алиса AI";
   connection.ToolTip="Подключусь в фоне при первом вопросе";
@@ -351,6 +355,7 @@ public partial class Panel:Window {
   badge.Text=speech==null?"●  Пауза":"●  Готов";
  }
  void ClearChat(object s,RoutedEventArgs e){
+  lastHeard="";
   request?.Cancel();request=null;inFlight=false;waiting.Reset();cmd.Discard();alice.Reset();count=0;
   badge.Text=speech==null?"●  Пауза":"●  Готов";
   pendingQuestion=null;errorVisible=false;status.ToolTip=null;
@@ -392,7 +397,7 @@ public partial class Panel:Window {
    cmd.Discard();ExecuteCommand(phrase,true);return;
   }
   if(!cmd.Collect(phrase))return;
-  status.Text=cmd.Draft.Length>0?cmd.Draft:"Слушаю…";
+  status.Text=cmd.Draft.Length>0?cmd.Spoken(cmd.Draft):"Слушаю…";
   badge.Text="●  Слушаю";
  }
  void SilenceChanged(int ms){
@@ -404,7 +409,7 @@ public partial class Panel:Window {
   }
   if(cmd.Draft.Length==0)return;
   string? complete=cmd.TakeAfterSilence(ms);
-  if(complete!=null){ExecuteCommand(complete,false);return;}
+  if(complete!=null){lastHeard=complete;ExecuteCommand(complete,false);return;}
   if(ms>=400){
    int seconds=(Commands.SendAfterMs-ms+999)/1000;
    badge.Text="Через "+seconds+" с";
@@ -472,15 +477,19 @@ public partial class Panel:Window {
   string? error=null;
   try{
    await Task.Run(()=>Voice.Listen(
-    t=>Dispatcher.InvokeAsync(()=>{if(!tok.IsCancellationRequested){status.Text=t;if(t.StartsWith("Жду")){badge.Text="●  Готов";ready=listen.IsEnabled=teach.IsEnabled=true;viewer?.VoiceHint(true);}}}),
+    t=>Dispatcher.InvokeAsync(()=>{if(!tok.IsCancellationRequested){status.Text=t;if(t.StartsWith("Жду")){
+     badge.Text="●  Готов";ready=listen.IsEnabled=teach.IsEnabled=true;viewer?.VoiceHint(true);
+     terms.Content=t.Contains("RU + EN")?"RU + EN":"RU";
+     terms.ToolTip=t.Contains("RU + EN")?"Русская речь и английские термины. Открыть личный словарь.":"Английская модель недоступна. Работает русский словарь C++. Нажми для настройки.";
+    }}}),
     (p,f)=>Dispatcher.InvokeAsync(()=>{if(!tok.IsCancellationRequested)Heard(p,f);}),
     x=>Dispatcher.InvokeAsync(()=>{if(!tok.IsCancellationRequested)meter.Width=track.ActualWidth*x;}),
     ms=>Dispatcher.InvokeAsync(()=>{if(!tok.IsCancellationRequested)SilenceChanged(ms);}),
-    ()=>cmd.Armed,()=>training,()=>inFlight||answerVisible||cmd.Alias.Length>0,input,tok.Token));
+    ()=>cmd.Armed,()=>training,()=>inFlight||answerVisible||cmd.Alias.Length>0,input,tok.Token,s=>cmd.Strip(s)!=s));
   }catch(Exception ex){if(!tok.IsCancellationRequested)error=ex.Message;}
   finally{
    meter.Width=0;ready=listen.IsEnabled=teach.IsEnabled=false;device.IsEnabled=true;viewer?.VoiceHint(false);
-   speech=null;cmd.Discard();training=false;teach.Content="Настроить слово";mic.IsEnabled=true;mic.Content="Вкл. голос";Idle();
+   speech=null;cmd.Discard();training=false;teach.Content="Настроить слово";mic.IsEnabled=true;mic.Content="Вкл. голос";terms.Content="Словарь";terms.ToolTip="Личный словарь произношения";Idle();
    if(error!=null){status.Text="Голос недоступен · "+error;status.ToolTip=error;}
   }
  }
@@ -496,6 +505,7 @@ public partial class Panel:Window {
  }
  static int Test(){
   try{
+   CheckTerms();
    var c=new Commands();
    if(c.Parse("просто речь").question!=""||c.Parse("Спонж, новая задача, переведи цикл")!=(true,"переведи цикл"))throw new Exception("command");
    if(c.Parse("спонж как сравнить два вектора все плюс плюс").question!="как сравнить два вектора в C++")throw new Exception("spoken C++");
@@ -522,6 +532,19 @@ public partial class Panel:Window {
    }
    p.ready=true;p.Idle();p.status.Text="Жду «Спонж»";p.badge.Text="●  Готов";p.connection.Text="●  Алиса AI   ·   1";p.mic.Content="Отключить";p.listen.IsEnabled=p.teach.IsEnabled=true;
    Snapshot(p,"welcome.png");
+   var browser=new TermBrowser(p){ShowActivated=false};
+   NoFocus(browser);browser.Show();
+   browser.query.Text="unordered";
+   if(browser.rows.Items.Count<4||browser.rows.SelectedItem==null)throw new Exception("catalog results");
+   Snapshot(browser,"catalog.png");
+   browser.query.Text="кью";
+   var qtFilter=browser.filters.Children.OfType<Button>().First(b=>(string)b.Content=="Qt");
+   qtFilter.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+   if(browser.rows.Items.Count<10||browser.rows.Items.Cast<CppCatalog.Entry>().Any(e=>e.Section!="Qt"))throw new Exception("section filter");
+   Snapshot(browser,"catalog-qt.png");
+   browser.query.Text="__missing__term__";
+   if(browser.rows.Items.Count!=0||browser.copy.IsEnabled)throw new Exception("empty search");
+   browser.Close();
    using(var pending=new CancellationTokenSource()){
     p.request=pending;p.inFlight=true;p.phase=Alice.Phase.Accepted;p.waiting.Restart();
     p.BeginQuestion("Как сравнить два вектора в C++?");

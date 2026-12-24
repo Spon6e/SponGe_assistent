@@ -21,7 +21,7 @@ static partial class Voice {
   const int TailGuard=8;
   readonly Action<int>? onSilence;
   long clock,edge=-1;
-  int pitched,lastPitch,pairs;
+  int pitched,lastPitch,pairs,softRun,lastSoft;
   bool HasVoice=>pitched>=3&&pairs>=1;
   void TrackSilence(){
    if(edge<0)return;
@@ -66,7 +66,9 @@ static partial class Voice {
   readonly short[] buf=new short[(Lead+Window)*Frame];
   readonly Action<string,bool> got;
   readonly Func<bool> active,teach,custom;
-  IntPtr speech,keyword;
+  readonly Func<string,bool>? isWake;
+  IntPtr speech,keyword,technical,frequent;
+  public bool Bilingual=>technical!=IntPtr.Zero;
   bool running,checkedWake,woke,bypass;
   int quiet,frames,loud,cut,after,activity;
   double floor=24,high;
@@ -85,26 +87,44 @@ static partial class Voice {
     floor=Math.Clamp(low,12,1200);
   }
   string previous="";
-  public StreamDecoder(Action<string,bool> got,Func<bool> active,Func<bool> teach,Func<bool> custom,Action<int>? silence=null){
+  public StreamDecoder(Action<string,bool> got,Func<bool> active,Func<bool> teach,Func<bool> custom,Action<int>? silence=null,Func<string,bool>? isWake=null){
+   this.isWake=isWake;
    onSilence=silence;
    this.got=got;this.active=active;this.teach=teach;this.custom=custom;
    speech=vosk_recognizer_new(loaded,16000);
    if(speech==IntPtr.Zero)throw new Exception("Не удалось запустить Vosk.");
    vosk_recognizer_set_words(speech,1);
+   if(englishModel!=IntPtr.Zero){
+    technical=vosk_recognizer_new_grm(englishModel,16000,englishGrammar);
+    if(Bilingual){
+     vosk_recognizer_set_words(technical,1);
+     frequent=vosk_recognizer_new_grm(englishModel,16000,frequentGrammar);
+     if(frequent!=IntPtr.Zero)vosk_recognizer_set_words(frequent,1);
+    }
+   }
+  }
+  void Dictate(short[] samples,int n){
+   Push(speech,samples,n);
+   if(Bilingual&&n>0&&Accept(technical,samples,n)<0){
+    vosk_recognizer_free(technical);technical=IntPtr.Zero;
+   }
+   if(frequent!=IntPtr.Zero&&n>0&&Accept(frequent,samples,n)<0){
+    vosk_recognizer_free(frequent);frequent=IntPtr.Zero;
+   }
   }
   static void Push(IntPtr decoder,short[] samples,int n){
    if(n>0&&Accept(decoder,samples,n)<0)throw new Exception("Ошибка декодирования голоса.");
   }
   void Start(){
    running=true;quiet=loud=after=frames=0;high=0;previous="";
-   pitched=lastPitch=pairs=0;dc=0;Array.Clear(signal);
+   pitched=lastPitch=pairs=softRun=lastSoft=0;dc=0;Array.Clear(signal);
    cut=0;checkedWake=woke=false;bypass=teach()||active();
    if(!bypass){
     keyword=vosk_recognizer_new_grm(loaded,16000,Grammar);
     if(keyword==IntPtr.Zero)throw new Exception("Не удалось загрузить словарь активации.");
     vosk_recognizer_set_words(keyword,1);
     Push(keyword,buf,Lead*Frame);
-   }else Push(speech,buf,Lead*Frame);
+   }else Dictate(buf,Lead*Frame);
   }
   void Detect(){
    checkedWake=true;
@@ -122,23 +142,34 @@ static partial class Voice {
      int split=Math.Clamp(cut-480,0,size);
      var tail=new short[1600+size-split];
      Array.Copy(buf,split,tail,1600,size-split);
-     Push(speech,tail,tail.Length);
+     Dictate(tail,tail.Length);
      after=Math.Max(0,frames+Lead-quiet-cut/Frame);
     }
    }
-   if(!woke&&custom()){bypass=true;Push(speech,buf,size);}
+   if(!woke&&custom()){bypass=true;Dictate(buf,size);}
   }
   void Finish(){
    if(keyword!=IntPtr.Zero){vosk_recognizer_free(keyword);keyword=IntPtr.Zero;}
    if(woke||bypass){
     var result=Json(vosk_recognizer_final_result(speech));
+    var english=Bilingual?Json(vosk_recognizer_final_result(technical)):default;
+    var core=frequent!=IntPtr.Zero?Json(vosk_recognizer_final_result(frequent)):default;
     var text=result.GetProperty("text").GetString()!.Trim();
     bool word=result.TryGetProperty("result",out var words)&&words.GetArrayLength()>0&&
       (words.GetArrayLength()>1||words[0].GetProperty("conf").GetDouble()>=.50);
+    if(HasVoice&&Bilingual&&!teach()&&(woke||active()||isWake?.Invoke(text)==true)){
+#if BENCH
+     if(Environment.GetEnvironmentVariable("SPONGE_TRACE")=="1")Console.WriteLine("heard "+text+" | "+english.GetProperty("text").GetString()+" | "+(core.ValueKind==JsonValueKind.Object?core.GetProperty("text").GetString():""));
+#endif
+     var mixed=CodeTerms.Merge(result,english,core,text);
+     if(mixed!=text){text=mixed;word=true;}
+    }
     if(HasVoice&&word&&text.Length>0&&loud>=4&&(!woke||after>=9&&frames-quiet>=42&&(frames-quiet>=65||text.Contains(' ')||after>=22))){
      // Only an accepted transcript moves the deadline. Backdate to the
      // spoken tail, even when noise obscured the local end of segment.
-     edge=clock-frames+Math.Min(frames-quiet,lastPitch+14)+TailGuard;
+     // Keep a longer unvoiced tail for consonant clusters at the end of
+     // English names. The cap still prevents noise from moving the deadline.
+     edge=clock-frames+Math.Max(lastSoft,Math.Min(frames-quiet,lastPitch+14))+TailGuard;
      got(text,true);
     }
    }
@@ -168,12 +199,17 @@ static partial class Voice {
     pitched++;lastPitch=frames;
    }
    if(voiced){quiet=0;loud++;if(woke)after++;}else quiet++;
+   // A final voiceless consonant can be much quieter than its vowel.
+   // Only count a sustained tail adjacent to a voiced syllable.
+   if(HasVoice&&frames-lastPitch<=18&&rms>Math.Max(floor*2.7,Math.Max(55,high*.015))){
+    if(++softRun>=3)lastSoft=frames;
+   }else softRun=0;
    if(!bypass&&!checkedWake){
     Array.Copy(samples,0,buf,(Lead+frames-1)*Frame,Frame);
     Push(keyword,samples,Frame);
     if(frames==Window||quiet>=SegmentPause&&loud>=5)Detect();
    }else if(woke||bypass){
-    Push(speech,samples,Frame);
+    Dictate(samples,Frame);
     if(HasVoice&&frames%5==0){
      string text=Json(vosk_recognizer_partial_result(speech)).GetProperty("partial").GetString()!;
      if(text.Length>0&&text!=previous){previous=text;got(text,false);}
@@ -186,6 +222,8 @@ static partial class Voice {
   public void Dispose(){
    if(keyword!=IntPtr.Zero)vosk_recognizer_free(keyword);
    if(speech!=IntPtr.Zero)vosk_recognizer_free(speech);
+   if(technical!=IntPtr.Zero)vosk_recognizer_free(technical);
+   if(frequent!=IntPtr.Zero)vosk_recognizer_free(frequent);
   }
  }
 }

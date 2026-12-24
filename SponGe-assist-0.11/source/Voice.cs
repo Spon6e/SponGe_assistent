@@ -10,6 +10,8 @@ using System.Threading.Tasks;
 using System.Text.RegularExpressions;
 class Commands {
  public const int SendAfterMs=4000;
+ public PersonalTerms Terms=new("");
+ public string Spoken(string text)=>CodeTerms.Bypass(text)?text:CodeTerms.Correct(Terms.Apply(text));
  // Recognition can return several local segments while one question is being spoken.
  public string Draft {get;private set;}="";
  public void Discard(){Draft="";Armed=false;}
@@ -48,7 +50,10 @@ class Commands {
   bool reset=New.IsMatch(text);
   text=New.Replace(text,"").Trim();
   if(text.Length==0&&!manual)Arm();else Armed=false;
-  if(!manual)text=Regex.Replace(text,@"\bвс[её]\s+плюс\s+плюс\b","в C++",RegexOptions.IgnoreCase);
+  if(!manual){
+   text=Spoken(text);
+   text=Regex.Replace(text,@"\bвс[её]\s+плюс\s+плюс\b","в C++",RegexOptions.IgnoreCase);
+  }
   return(reset,Regex.Replace(text,@"\b(?:си|с)\s+плюс\s+плюс\b","C++",RegexOptions.IgnoreCase));
  }
 }
@@ -108,7 +113,7 @@ static partial class Voice {
  static IntPtr loaded;
  static bool resolved;
  static void Check(int n){if(n!=0)throw new Exception("Микрофон недоступен ("+n+"). Проверьте доступ Windows.");}
- public static async Task Listen(Action<string> info,Action<string,bool> got,Action<double> level,Action<int> silence,Func<bool> active,Func<bool> teaching,Func<bool> custom,uint input,CancellationToken ct){
+ public static async Task Listen(Action<string> info,Action<string,bool> got,Action<double> level,Action<int> silence,Func<bool> active,Func<bool> teaching,Func<bool> custom,uint input,CancellationToken ct,Func<string,bool> isWake){
   await Install("https://github.com/alphacep/vosk-api/releases/download/v0.3.45/vosk-win64-0.3.45.zip","libvosk.dll",info,ct);
   if(!File.Exists(Path.Combine(root,model,"am","final.mdl"))){
    info("Загружаю русскую модель…");
@@ -120,7 +125,8 @@ static partial class Voice {
   }
   info("Запускаю распознавание…");
   Load(root);
-  Capture(info,got,level,silence,active,teaching,custom,input,ct);
+  await PrepareEnglish(root,info,ct);
+  Capture(info,got,level,silence,active,teaching,custom,input,ct,isWake);
  }
  static void Load(string root){
   if(loaded==IntPtr.Zero){
@@ -149,10 +155,10 @@ static partial class Voice {
    if(waveInGetDevCapsW(i,out var c,(uint)Marshal.SizeOf<Caps>())==0)d.Add((i,c.name));
   return d;
  }
- static void Capture(Action<string> info,Action<string,bool> got,Action<double> level,Action<int> silence,Func<bool> active,Func<bool> teaching,Func<bool> custom,uint input,CancellationToken ct){
+ static void Capture(Action<string> info,Action<string,bool> got,Action<double> level,Action<int> silence,Func<bool> active,Func<bool> teaching,Func<bool> custom,uint input,CancellationToken ct,Func<string,bool> isWake){
   ct.ThrowIfCancellationRequested();
   var f=new Format{format=1,channels=1,rate=16000,bytes=32000,align=2,bits=16};
-  using var engine=new StreamDecoder(got,active,teaching,custom,silence);
+  using var engine=new StreamDecoder(got,active,teaching,custom,silence,isWake);
   Check(waveInOpen(out var h,input,ref f,IntPtr.Zero,IntPtr.Zero,0));
   var slots=new IntPtr[60];int size=Marshal.SizeOf<Header>();
   try{
@@ -161,7 +167,7 @@ static partial class Voice {
     Marshal.StructureToPtr(new Header{data=Marshal.AllocHGlobal(640),size=640},ptr,false);
     Check(waveInPrepareHeader(h,ptr,size));Check(waveInAddBuffer(h,ptr,size));
    }
-   Check(waveInStart(h));info("Жду «Спонж»");
+   Check(waveInStart(h));info(engine.Bilingual?"Жду «Спонж»  ·  RU + EN":"Жду «Спонж»  ·  RU + словарь C++");
    var samples=new short[320];int count=0;double peak=0;
    long last=Environment.TickCount64;
    for(int i=0;!ct.IsCancellationRequested;){
